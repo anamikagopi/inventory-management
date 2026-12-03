@@ -27,12 +27,12 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" v-reveal>
         <div class="card-header">
           <h3 class="card-title">Backlog Items</h3>
         </div>
-        <div v-if="backlogItems.length === 0" style="padding: 3rem; text-align: center;">
-          <p style="font-size: 1.125rem; color: #10b981; font-weight: 600;">
+        <div v-if="backlogItems.length === 0" class="empty-state">
+          <p class="empty-text">
             ✓ No backlog items - all orders can be fulfilled!
           </p>
         </div>
@@ -63,7 +63,7 @@
                   </span>
                 </td>
                 <td>
-                  <span :style="{ color: item.days_delayed > 7 ? '#ef4444' : '#f59e0b' }">
+                  <span :style="{ color: item.days_delayed > 7 ? 'var(--danger)' : 'var(--warning)' }">
                     {{ item.days_delayed }} days
                   </span>
                 </td>
@@ -150,3 +150,19 @@ export default {
   }
 }
 </script>
+
+<style scoped>
+.empty-state {
+  padding: var(--space-7) var(--space-4);
+  text-align: center;
+}
+
+.empty-text {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #047857;
+}
+
+/* Priority badges are capitalized for readability; the table scrolls inside .table-container */
+.backlog .badge { white-space: nowrap; }
+</style>

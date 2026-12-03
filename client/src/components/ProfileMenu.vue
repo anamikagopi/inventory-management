@@ -116,166 +116,143 @@ const handleLogout = () => {
 </script>
 
 <style scoped>
-.profile-menu {
-  position: relative;
-}
+.profile-menu { position: relative; }
 
+/* Trigger sits on the dark sidebar */
 .profile-button {
+  width: 100%;
   display: flex;
   align-items: center;
-  gap: 0.625rem;
-  padding: 0.5rem 0.875rem;
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
+  gap: var(--space-3);
+  padding: var(--space-2);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
   cursor: pointer;
-  transition: all 0.2s ease;
-  font-family: inherit;
+  transition: background var(--dur-fast) var(--ease);
+  font-family: var(--font-sans);
+  color: var(--ink-300);
 }
 
-.profile-button:hover {
-  background: #f8fafc;
-  border-color: #cbd5e1;
-}
+.profile-button:hover { background: rgba(255, 255, 255, 0.12); }
 
 .avatar {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
-  color: white;
+  background: var(--gradient-brand);
+  color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 600;
   font-size: 0.75rem;
   letter-spacing: 0.025em;
+  flex-shrink: 0;
 }
 
 .profile-name {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
   font-size: 0.875rem;
   font-weight: 500;
-  color: #0f172a;
+  color: #fff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.chevron {
-  color: #64748b;
-  transition: transform 0.2s ease;
-}
+.chevron { transition: transform var(--dur-fast) var(--ease); flex-shrink: 0; transform: rotate(180deg); }
+.chevron-open { transform: none; }
 
-.chevron-open {
-  transform: rotate(180deg);
-}
-
+/* Opens upward, anchored left so it is not clipped by the viewport edge or the sidebar.
+   Sidebar overflow is visible, so in rail mode the menu extends over the content area. */
 .dropdown-menu {
   position: absolute;
-  top: calc(100% + 0.5rem);
-  right: 0;
-  min-width: 280px;
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-  z-index: 1000;
+  bottom: calc(100% + var(--space-2));
+  left: 0;
+  width: 264px;
+  max-width: calc(100vw - 2 * var(--space-4));
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  z-index: var(--z-dropdown);
   overflow: hidden;
 }
 
 .dropdown-header {
-  padding: 1rem;
+  padding: var(--space-4);
   display: flex;
-  gap: 0.875rem;
+  gap: var(--space-3);
   align-items: center;
-  background: #f8fafc;
+  background: rgba(15, 23, 42, 0.03);
 }
 
 .avatar-large {
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
-  color: white;
+  background: var(--gradient-brand);
+  color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 1rem;
   letter-spacing: 0.025em;
   flex-shrink: 0;
 }
 
-.user-info {
-  flex: 1;
-  min-width: 0;
-}
-
-.user-name {
-  font-weight: 600;
-  color: #0f172a;
-  font-size: 0.938rem;
-  margin-bottom: 0.25rem;
-}
-
-.user-email {
-  font-size: 0.813rem;
-  color: #64748b;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.dropdown-divider {
-  height: 1px;
-  background: #e2e8f0;
-  margin: 0.5rem 0;
-}
+.user-info { flex: 1; min-width: 0; }
+.user-name { font-weight: 600; color: var(--ink-900); font-size: 0.938rem; margin-bottom: var(--space-1); }
+.user-email { font-size: 0.813rem; color: var(--ink-500); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dropdown-divider { height: 1px; background: var(--line); margin: var(--space-2) 0; }
 
 .dropdown-item {
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.75rem 1rem;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
   background: none;
   border: none;
   text-align: left;
   cursor: pointer;
-  transition: background 0.15s ease;
-  font-family: inherit;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: #334155;
+  transition: background var(--dur-fast) var(--ease);
+  font: 500 0.875rem var(--font-sans);
+  color: var(--ink-700);
 }
 
-.dropdown-item:hover {
-  background: #f8fafc;
-}
-
-.dropdown-item svg {
-  color: #64748b;
-  flex-shrink: 0;
-}
-
-.dropdown-item.logout {
-  color: #dc2626;
-}
-
-.dropdown-item.logout svg {
-  color: #dc2626;
-}
-
-.dropdown-item.logout:hover {
-  background: #fef2f2;
-}
+.dropdown-item:hover { background: rgba(15, 23, 42, 0.05); }
+.dropdown-item svg { color: var(--ink-500); flex-shrink: 0; }
+.dropdown-item.logout, .dropdown-item.logout svg { color: var(--danger); }
+.dropdown-item.logout:hover { background: #fef2f2; }
 
 .task-badge {
   margin-left: auto;
-  background: #2563eb;
-  color: white;
+  background: var(--primary-600);
+  color: #fff;
   font-size: 0.75rem;
   font-weight: 600;
-  padding: 0.125rem 0.5rem;
-  border-radius: 12px;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
   min-width: 20px;
   text-align: center;
+}
+
+/* Compact trigger follows the sidebar's resolved state (class set on .app by App.vue), not the viewport.
+   The class is never present in drawer mode, so the drawer keeps the full control. */
+:global(.app.sidebar-collapsed) .profile-button { justify-content: center; padding: var(--space-2) 0; }
+:global(.app.sidebar-collapsed) .profile-name,
+:global(.app.sidebar-collapsed) .chevron { display: none; }
+/* In the rail, open the menu beside it */
+:global(.app.sidebar-collapsed) .dropdown-menu { left: calc(100% + var(--space-2)); bottom: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron { transition: none; }
 }
 </style>

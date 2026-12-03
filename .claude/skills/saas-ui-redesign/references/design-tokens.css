@@ -1,0 +1,98 @@
+/*
+ * Design tokens for the SaaS redesign.
+ * Paste into the app's global stylesheet (unscoped block) so every component can use var(--token).
+ * Status colors are intentionally unchanged from the typical green/blue/yellow/red convention.
+ */
+:root {
+  /* ---- Color: surfaces ---- */
+  --ink-950: #0b1020;            /* sidebar background */
+  --ink-900: #111833;
+  --ink-700: #2a3350;
+  --ink-500: #5b6785;            /* secondary text on light surfaces */
+  --ink-300: #aab3cc;            /* secondary text on the dark sidebar */
+  --canvas: #f5f7fb;             /* page background */
+  --surface: #ffffff;
+  --line: rgba(15, 23, 42, 0.08);
+
+  /* ---- Color: brand ---- */
+  --primary-600: #4f46e5;        /* electric indigo */
+  --primary-500: #6366f1;
+  --primary-100: #e0e7ff;
+  --accent-500: #06b6d4;         /* cyan */
+  --accent-100: #cffafe;
+
+  /* ---- Color: status (kept stable across redesigns) ---- */
+  --success: #10b981;
+  --info: #3b82f6;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+
+  /* ---- Gradients: use sparingly (active nav marker, primary button, header wash) ---- */
+  --gradient-brand: linear-gradient(135deg, var(--primary-600) 0%, var(--accent-500) 100%);
+  /* Low-opacity wash; also gives the glass cards something to blur against */
+  --gradient-canvas:
+    radial-gradient(900px 500px at 8% -10%, rgba(99, 102, 241, 0.14), transparent 60%),
+    radial-gradient(800px 480px at 100% 0%, rgba(6, 182, 212, 0.12), transparent 60%),
+    var(--canvas);
+
+  /* ---- Type ---- */
+  --font-serif: 'Fraunces', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ---- Spacing (4px base) ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  /* ---- Radii ---- */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+
+  /* ---- Elevation ---- */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 20px 48px rgba(15, 23, 42, 0.14);
+
+  /* ---- Glass ---- */
+  --glass-bg: rgba(255, 255, 255, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.55);
+  --glass-blur: blur(14px) saturate(160%);
+
+  /* ---- Layout ---- */
+  --sidebar-w: 264px;            /* expanded */
+  --sidebar-w-rail: 76px;        /* icon rail (medium screens) */
+  --content-max: 1480px;
+
+  /* ---- Stacking: keep modals above the sidebar ---- */
+  --z-sticky: 90;
+  --z-sidebar: 100;
+  --z-dropdown: 1000;
+  --z-modal: 2000;
+
+  /* ---- Motion ---- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-base: 220ms;
+  --dur-slow: 480ms;
+}
+
+/* Responsive: the sidebar width variable drives the content offset, so only this block changes per breakpoint */
+@media (max-width: 1100px) {
+  :root { --sidebar-w: var(--sidebar-w-rail); }
+}
+@media (max-width: 768px) {
+  :root { --sidebar-w: 0px; }   /* sidebar becomes an off-canvas drawer */
+}
+
+/* Fallback when backdrop-filter is unsupported: glass would otherwise be see-through text on busy backgrounds */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --glass-bg: rgba(255, 255, 255, 0.95); }
+}

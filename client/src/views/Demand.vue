@@ -9,7 +9,7 @@
     <div v-else-if="error" class="error">{{ error }}</div>
     <div v-else>
       <div class="demand-trend-cards">
-        <div class="trend-card increasing-card">
+        <div class="card trend-card increasing-card">
           <div class="trend-header">
             <div class="trend-icon">↑</div>
             <div>
@@ -28,7 +28,7 @@
           </div>
         </div>
 
-        <div class="trend-card stable-card">
+        <div class="card trend-card stable-card">
           <div class="trend-header">
             <div class="trend-icon">→</div>
             <div>
@@ -47,7 +47,7 @@
           </div>
         </div>
 
-        <div class="trend-card decreasing-card">
+        <div class="card trend-card decreasing-card">
           <div class="trend-header">
             <div class="trend-icon">↓</div>
             <div>
@@ -67,7 +67,7 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" v-reveal>
         <div class="card-header">
           <h3 class="card-title">{{ t('demand.demandForecasts') }}</h3>
         </div>
@@ -181,12 +181,12 @@ export default {
 
       // If change is within ±2%, consider it stable and show blue
       if (changePercent <= 2) {
-        return '#3b82f6' // Blue for stable
+        return 'var(--info)' // Blue for stable
       }
 
-      if (change > 0) return '#10b981' // Green for increasing
-      if (change < 0) return '#ef4444' // Red for decreasing
-      return '#3b82f6' // Blue for no change
+      if (change > 0) return 'var(--success)' // Green for increasing
+      if (change < 0) return 'var(--danger)' // Red for decreasing
+      return 'var(--info)' // Blue for no change
     }
 
     const translatePeriod = (period) => {
@@ -226,42 +226,34 @@ export default {
 <style scoped>
 .demand-trend-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 1.5rem;
-  margin-bottom: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
 }
 
+/* Glass look comes from the global .card class; only the status accent lives here */
 .trend-card {
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  padding: 1.5rem;
-  transition: all 0.2s ease;
+  padding: var(--space-5);
+  margin-bottom: 0;
+  transition: transform var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease);
 }
 
 .trend-card:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }
 
-.increasing-card {
-  border-left: 4px solid #10b981;
-}
-
-.stable-card {
-  border-left: 4px solid #3b82f6;
-}
-
-.decreasing-card {
-  border-left: 4px solid #ef4444;
-}
+.increasing-card { border-left: 4px solid var(--success); }
+.stable-card { border-left: 4px solid var(--info); }
+.decreasing-card { border-left: 4px solid var(--danger); }
 
 .trend-header {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  margin-bottom: 1rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid #f1f5f9;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--line);
 }
 
 .trend-icon {
@@ -270,100 +262,81 @@ export default {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   font-size: 1.75rem;
   font-weight: 700;
   flex-shrink: 0;
 }
 
-.increasing-card .trend-icon {
-  background: #d1fae5;
-  color: #059669;
-}
-
-.stable-card .trend-icon {
-  background: #dbeafe;
-  color: #2563eb;
-}
-
-.decreasing-card .trend-icon {
-  background: #fee2e2;
-  color: #dc2626;
-}
+.increasing-card .trend-icon { background: #d1fae5; color: #047857; }
+.stable-card .trend-icon { background: #dbeafe; color: #1d4ed8; }
+.decreasing-card .trend-icon { background: #fee2e2; color: #b91c1c; }
 
 .trend-label {
-  font-size: 0.875rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  color: #64748b;
+  color: var(--ink-500);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
 }
 
 .trend-count {
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums;
   font-size: 1.5rem;
-  font-weight: 700;
-  color: #0f172a;
-  margin-top: 0.25rem;
+  font-weight: 600;
+  color: var(--ink-900);
+  margin-top: var(--space-1);
 }
 
 .trend-items {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: var(--space-2);
 }
 
+/* No blur on list items; flat tint only */
 .trend-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0.5rem 0.75rem;
-  background: #f8fafc;
-  border-radius: 6px;
-  transition: background 0.2s;
+  padding: var(--space-2) var(--space-3);
+  background: rgba(15, 23, 42, 0.03);
+  border-radius: var(--radius-sm);
+  transition: background-color var(--dur-fast) var(--ease);
 }
 
-.trend-item:hover {
-  background: #f1f5f9;
-}
+.trend-item:hover { background: rgba(99, 102, 241, 0.06); }
 
 .item-name {
   font-size: 0.875rem;
-  color: #0f172a;
+  color: var(--ink-900);
   font-weight: 500;
   flex: 1;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  margin-right: 1rem;
+  margin-right: var(--space-4);
 }
 
 .item-change {
   font-size: 0.813rem;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   flex-shrink: 0;
 }
 
-.increasing-card .item-change {
-  color: #059669;
-}
-
-.stable-card .item-change {
-  color: #3b82f6;
-}
-
-.decreasing-card .item-change {
-  color: #dc2626;
-}
-
-.item-change.neutral {
-  color: #64748b;
-}
+.increasing-card .item-change { color: #047857; }
+.stable-card .item-change { color: var(--info); }
+.decreasing-card .item-change { color: #b91c1c; }
+.item-change.neutral { color: var(--ink-500); }
 
 .more-items {
   font-size: 0.813rem;
-  color: #64748b;
+  color: var(--ink-500);
   font-style: italic;
   text-align: center;
-  padding: 0.5rem;
+  padding: var(--space-2);
 }
 </style>

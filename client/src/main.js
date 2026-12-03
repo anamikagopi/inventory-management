@@ -7,6 +7,7 @@ import Orders from './views/Orders.vue'
 import Demand from './views/Demand.vue'
 import Spending from './views/Spending.vue'
 import Reports from './views/Reports.vue'
+import { revealDirective } from './directives/reveal'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -22,4 +23,5 @@ const router = createRouter({
 
 const app = createApp(App)
 app.use(router)
+app.directive('reveal', revealDirective)
 app.mount('#app')
