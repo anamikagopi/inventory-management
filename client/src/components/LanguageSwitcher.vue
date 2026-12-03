@@ -89,59 +89,47 @@ const selectLanguage = (locale) => {
 </script>
 
 <style scoped>
-.language-switcher {
-  position: relative;
-}
+.language-switcher { position: relative; }
 
+/* Trigger sits on the dark sidebar */
 .language-button {
+  width: 100%;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 0.875rem;
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
   cursor: pointer;
-  transition: all 0.2s ease;
-  font-family: inherit;
-  font-size: 0.875rem;
-  color: #334155;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+  font: 500 0.875rem var(--font-sans);
+  color: var(--ink-300);
 }
 
-.language-button:hover {
-  background: #f8fafc;
-  border-color: #cbd5e1;
-}
+.language-button:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.globe-icon { flex-shrink: 0; }
+.language-label { font-weight: 500; flex: 1; text-align: left; }
 
-.globe-icon {
-  color: #64748b;
-  flex-shrink: 0;
-}
+.chevron { transition: transform var(--dur-fast) var(--ease); flex-shrink: 0; }
+/* Menu opens upward, so the closed chevron points up */
+.chevron { transform: rotate(180deg); }
+.chevron-open { transform: none; }
 
-.language-label {
-  font-weight: 500;
-}
-
-.chevron {
-  color: #64748b;
-  transition: transform 0.2s ease;
-  flex-shrink: 0;
-}
-
-.chevron-open {
-  transform: rotate(180deg);
-}
-
+/* Opens upward from the sidebar footer; anchored left so it is never clipped by the viewport edge.
+   The sidebar has overflow: visible, so the menu can extend past its width in rail mode. */
 .dropdown-menu {
   position: absolute;
-  top: calc(100% + 0.5rem);
-  right: 0;
-  min-width: 160px;
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-  z-index: 1000;
+  bottom: calc(100% + var(--space-2));
+  left: 0;
+  min-width: 180px;
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  z-index: var(--z-dropdown);
   overflow: hidden;
 }
 
@@ -150,34 +138,31 @@ const selectLanguage = (locale) => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.75rem 1rem;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
   background: none;
   border: none;
   text-align: left;
   cursor: pointer;
-  transition: background 0.15s ease;
-  font-family: inherit;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: #334155;
+  transition: background var(--dur-fast) var(--ease);
+  font: 500 0.875rem var(--font-sans);
+  color: var(--ink-700);
 }
 
-.dropdown-item:hover {
-  background: #f8fafc;
-}
+.dropdown-item:hover { background: rgba(15, 23, 42, 0.05); }
+.dropdown-item.active { background: var(--primary-100); color: var(--primary-600); }
+.language-name { flex: 1; }
+.check-icon { color: var(--primary-600); flex-shrink: 0; }
 
-.dropdown-item.active {
-  background: #eff6ff;
-  color: #2563eb;
-}
+/* Compact trigger follows the sidebar's resolved state (class set on .app by App.vue), not the viewport.
+   The class is never present in drawer mode, so the drawer keeps the full control. */
+:global(.app.sidebar-collapsed) .language-button { justify-content: center; padding: var(--space-3) 0; }
+:global(.app.sidebar-collapsed) .language-label,
+:global(.app.sidebar-collapsed) .chevron { display: none; }
+/* In the rail, open the menu beside it so it is not squeezed against the 76px column */
+:global(.app.sidebar-collapsed) .dropdown-menu { left: calc(100% + var(--space-2)); bottom: 0; }
 
-.language-name {
-  flex: 1;
-}
-
-.check-icon {
-  color: #2563eb;
-  flex-shrink: 0;
+@media (prefers-reduced-motion: reduce) {
+  .chevron { transition: none; }
 }
 </style>

@@ -9,25 +9,25 @@
     <div v-else-if="error" class="error">{{ error }}</div>
     <div v-else>
       <div class="stats-grid">
-        <div class="stat-card success">
+        <div class="stat-card success" v-reveal>
           <div class="stat-label">{{ t('status.delivered') }}</div>
           <div class="stat-value">{{ getOrdersByStatus('Delivered').length }}</div>
         </div>
-        <div class="stat-card info">
+        <div class="stat-card info" v-reveal="{ delay: 60 }">
           <div class="stat-label">{{ t('status.shipped') }}</div>
           <div class="stat-value">{{ getOrdersByStatus('Shipped').length }}</div>
         </div>
-        <div class="stat-card warning">
+        <div class="stat-card warning" v-reveal="{ delay: 120 }">
           <div class="stat-label">{{ t('status.processing') }}</div>
           <div class="stat-value">{{ getOrdersByStatus('Processing').length }}</div>
         </div>
-        <div class="stat-card danger">
+        <div class="stat-card danger" v-reveal="{ delay: 180 }">
           <div class="stat-label">{{ t('status.backordered') }}</div>
           <div class="stat-value">{{ getOrdersByStatus('Backordered').length }}</div>
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" v-reveal>
         <div class="card-header">
           <h3 class="card-title">{{ t('orders.allOrders') }} ({{ orders.length }})</h3>
         </div>
@@ -176,6 +176,7 @@ export default {
 .orders-table {
   table-layout: fixed;
   width: 100%;
+  min-width: 900px; /* wide table scrolls inside .table-container on phones */
 }
 
 /* Column widths */
@@ -210,7 +211,7 @@ export default {
 
 .items-summary {
   cursor: pointer;
-  color: #3b82f6;
+  color: var(--primary-600);
   font-weight: 500;
   list-style: none;
   user-select: none;
@@ -224,9 +225,9 @@ export default {
 .items-summary::before {
   content: '▶';
   display: inline-block;
-  margin-right: 0.375rem;
+  margin-right: var(--space-2);
   font-size: 0.75rem;
-  transition: transform 0.2s;
+  transition: transform var(--dur-fast) var(--ease);
 }
 
 .items-details[open] .items-summary::before {
@@ -234,7 +235,7 @@ export default {
 }
 
 .items-summary:hover {
-  color: #2563eb;
+  color: var(--primary-500);
   text-decoration: underline;
 }
 
@@ -243,23 +244,23 @@ export default {
   position: absolute;
   top: 100%;
   left: 0;
-  margin-top: 0.5rem;
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  padding: 0.75rem;
+  margin-top: var(--space-2);
+  background: var(--surface); /* opaque on purpose: no blur on list items */
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+  padding: var(--space-3);
   z-index: 10;
-  min-width: 300px;
+  min-width: min(300px, 70vw);
   max-width: 400px;
 }
 
 .item-entry {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
-  padding: 0.5rem;
-  border-bottom: 1px solid #f1f5f9;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--line);
 }
 
 .item-entry:last-child {
@@ -269,11 +270,11 @@ export default {
 .item-name {
   font-size: 0.875rem;
   font-weight: 500;
-  color: #0f172a;
+  color: var(--ink-900);
 }
 
 .item-meta {
   font-size: 0.813rem;
-  color: #64748b;
+  color: var(--ink-500);
 }
 </style>

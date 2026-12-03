@@ -70,7 +70,15 @@ npm install && npm run dev
 - Styles: `client/src/App.vue`
 
 ## Design System
-- Colors: Slate/gray (#0f172a, #64748b, #e2e8f0)
+- Layout: fixed left sidebar (264px, 76px icon rail under 1100px, drawer under 768px); no top nav bar
+- Colors: deep ink sidebar (#0b1020), light canvas, indigo primary (#4f46e5), cyan accent (#06b6d4); use the CSS variables in the global `<style>` of `client/src/App.vue` instead of hard-coded hex
+- Gradient: one indigo-to-cyan brand gradient, only on the active nav marker, primary buttons and a faint page wash
+- Surfaces: frosted-glass cards (`.card`, `.stat-card`), radii 8/12/16px, 4px-based spacing scale (`--space-*`)
+- Type: serif (Fraunces) for page titles, section titles and large KPI numbers; sans (Inter) for everything else
+- Motion: short hover lift/press on buttons and cards, one-time scroll reveal via `v-reveal`; all disabled under `prefers-reduced-motion`
 - Status: green/blue/yellow/red
 - Charts: Custom SVG, CSS Grid for layouts
 - No emojis in UI
+- Redesign workflow lives in the `saas-ui-redesign` skill (`.claude/skills/saas-ui-redesign/`)
+
+- Always document non-obvious logic changes with comments

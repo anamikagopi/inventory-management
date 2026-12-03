@@ -42,7 +42,7 @@
       </div>
 
       <!-- Monthly Trends Chart -->
-      <div class="card">
+      <div class="card" v-reveal>
         <div class="card-header">
           <h3 class="card-title">Monthly Revenue Trend</h3>
         </div>
@@ -63,7 +63,7 @@
       </div>
 
       <!-- Month-over-Month Comparison -->
-      <div class="card">
+      <div class="card" v-reveal>
         <div class="card-header">
           <h3 class="card-title">Month-over-Month Analysis</h3>
         </div>
@@ -103,19 +103,19 @@
 
       <!-- Summary Stats -->
       <div class="stats-grid">
-        <div class="stat-card">
+        <div class="stat-card" v-reveal="{ delay: 0 }">
           <div class="stat-label">Total Revenue (YTD)</div>
           <div class="stat-value">${{ formatNumber(totalRevenue) }}</div>
         </div>
-        <div class="stat-card">
+        <div class="stat-card" v-reveal="{ delay: 60 }">
           <div class="stat-label">Avg Monthly Revenue</div>
           <div class="stat-value">${{ formatNumber(avgMonthlyRevenue) }}</div>
         </div>
-        <div class="stat-card">
+        <div class="stat-card" v-reveal="{ delay: 120 }">
           <div class="stat-label">Total Orders (YTD)</div>
           <div class="stat-value">{{ totalOrders }}</div>
         </div>
-        <div class="stat-card">
+        <div class="stat-card" v-reveal="{ delay: 180 }">
           <div class="stat-label">Best Performing Quarter</div>
           <div class="stat-value">{{ bestQuarter }}</div>
         </div>
@@ -317,55 +317,18 @@ export default {
 </script>
 
 <style scoped>
-.reports {
-  padding: 0;
-}
+/* Cards, stat cards, badges, tables, loading and error come from the global styles in App.vue */
+.stats-grid { margin-top: var(--space-5); }
 
-.card {
-  background: white;
-  border-radius: 12px;
-  padding: 1.5rem;
-  margin-bottom: 1.5rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-}
+.reports-table td strong { color: var(--ink-900); }
 
-.card-header {
-  margin-bottom: 1.5rem;
-}
+.reports-table th, .reports-table td { white-space: nowrap; }
 
-.card-title {
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: #0f172a;
-  margin: 0;
-}
-
-.reports-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.reports-table th {
-  background: #f8fafc;
-  padding: 0.75rem;
-  text-align: left;
-  font-weight: 600;
-  color: #64748b;
-  border-bottom: 2px solid #e2e8f0;
-}
-
-.reports-table td {
-  padding: 0.75rem;
-  border-bottom: 1px solid #e2e8f0;
-}
-
-.reports-table tr:hover {
-  background: #f8fafc;
-}
-
+/* Chart scrolls inside its card on narrow screens instead of widening the page */
 .chart-container {
-  padding: 2rem 1rem;
+  padding: var(--space-5) var(--space-3) var(--space-4);
   min-height: 300px;
+  overflow-x: auto;
 }
 
 .bar-chart {
@@ -373,7 +336,8 @@ export default {
   align-items: flex-end;
   justify-content: space-around;
   height: 250px;
-  gap: 0.5rem;
+  min-width: 480px;
+  gap: var(--space-2);
 }
 
 .bar-wrapper {
@@ -393,96 +357,30 @@ export default {
 
 .bar {
   width: 100%;
-  background: linear-gradient(to top, #3b82f6, #60a5fa);
-  border-radius: 4px 4px 0 0;
-  transition: all 0.3s;
+  background: var(--primary-600);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  transition: background-color var(--dur-base) var(--ease), opacity var(--dur-base) var(--ease);
   cursor: pointer;
 }
 
-.bar:hover {
-  background: linear-gradient(to top, #2563eb, #3b82f6);
-}
+.bar:hover { background: var(--primary-500); }
 
 .bar-label {
-  margin-top: 0.5rem;
   font-size: 0.75rem;
-  color: #64748b;
+  color: var(--ink-500);
   text-align: center;
   transform: rotate(-45deg);
   white-space: nowrap;
-  margin-top: 1.5rem;
-}
-
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1rem;
-  margin-top: 1.5rem;
-}
-
-.stat-card {
-  background: white;
-  border-radius: 12px;
-  padding: 1.5rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  border-left: 4px solid #3b82f6;
-}
-
-.stat-label {
-  font-size: 0.875rem;
-  color: #64748b;
-  margin-bottom: 0.5rem;
-}
-
-.stat-value {
-  font-size: 1.875rem;
-  font-weight: 700;
-  color: #0f172a;
-}
-
-.badge {
-  padding: 0.25rem 0.75rem;
-  border-radius: 9999px;
-  font-size: 0.875rem;
-  font-weight: 500;
-}
-
-.badge.success {
-  background: #dcfce7;
-  color: #166534;
-}
-
-.badge.warning {
-  background: #fef3c7;
-  color: #92400e;
-}
-
-.badge.danger {
-  background: #fee2e2;
-  color: #991b1b;
+  margin-top: var(--space-5);
 }
 
 .positive-change {
-  color: #16a34a;
+  color: #047857;
   font-weight: 600;
 }
 
 .negative-change {
-  color: #dc2626;
+  color: #b91c1c;
   font-weight: 600;
-}
-
-.loading {
-  text-align: center;
-  padding: 3rem;
-  color: #64748b;
-}
-
-.error {
-  background: #fee2e2;
-  color: #991b1b;
-  padding: 1rem;
-  border-radius: 8px;
-  margin: 1rem 0;
 }
 </style>

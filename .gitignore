@@ -53,3 +53,5 @@ logs/
 
 # Environment variables
 .env
+tests/e2e/package-lock.json
+tests/e2e/screenshots/
